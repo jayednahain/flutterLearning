@@ -1,35 +1,178 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_learning/providers/counter_provider.dart';
+import 'package:flutter_learning/providers/switch_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/user_providers.dart';
 
-class HomePage extends ConsumerStatefulWidget {
-  const HomePage({super.key});
-
-  @override
-  ConsumerState<HomePage> createState() => _HomePageState();
+TextStyle CustomTextStyle (){
+  return TextStyle(fontSize: 60);
 }
 
-class _HomePageState extends ConsumerState<HomePage> {
+
+
+class TestProvider extends StatefulWidget {
+  const TestProvider({super.key});
+
+  @override
+  State<TestProvider> createState() => _TestProviderState();
+}
+
+class _TestProviderState extends State<TestProvider> {
   @override
   Widget build(BuildContext context) {
-    final name = ref.watch(nameProvider);
-    final age = ref.watch(ageProvider);
+    return const Placeholder();
+  }
+}
 
+
+
+class HomeScreen extends ConsumerStatefulWidget {
+  const HomeScreen({super.key});
+
+  @override
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("my provider app")),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(name),
-            Text(age.toString()),
+            Consumer(
+                builder: (context , ref, child){
+                  final count = ref.watch(counterProvider);
+
+                  print("Buuld -2");
+                  return Text(count.toString(), style: CustomTextStyle());
+                }
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(onPressed: (){
+                  ref.read(counterProvider.notifier).state++;
+                }, child: Text("+", style:CustomTextStyle() )),
+                ElevatedButton(onPressed: (){
+                  ref.read(counterProvider.notifier).state--;
+                }, child: Text("-", style:CustomTextStyle() ))
+              ],
+            ),
+            Consumer(builder:(context, ref, child){
+              final currentStatus =  ref.watch(switchProvider);
+              print("switch build : -----");
+              return Switch(value: currentStatus, onChanged: (value){
+                ref.read(switchProvider.notifier).state= value;
+              });
+            })
+
+
           ],
         ),
       ),
-    );
+    );;
   }
 }
+
+
+// class HomeScreen extends ConsumerWidget {
+//   const HomeScreen({super.key});
+//
+//   @override
+//   Widget build(BuildContext context, WidgetRef ref) {
+//     print("----1");
+//     return Scaffold(
+//       appBar: AppBar(title: const Text("my provider app")),
+//       body: Center(
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           children: [
+//             Consumer(
+//                 builder: (context , ref, child){
+//                   final count = ref.watch(counterProvider);
+//
+//                   print("Buuld -2");
+//                   return Text(count.toString(), style: CustomTextStyle());
+//                 }
+//             ),
+//             Row(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 ElevatedButton(onPressed: (){
+//                   ref.read(counterProvider.notifier).state++;
+//                 }, child: Text("+", style:CustomTextStyle() )),
+//                 ElevatedButton(onPressed: (){
+//                   ref.read(counterProvider.notifier).state--;
+//                 }, child: Text("-", style:CustomTextStyle() ))
+//               ],
+//             ),
+//             Consumer(builder:(context, ref, child){
+//               final currentStatus =  ref.watch(switchProvider);
+//               print("switch build : -----");
+//               return Switch(value: currentStatus, onChanged: (value){
+//                 ref.read(switchProvider.notifier).state= value;
+//               });
+//             })
+//
+//
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+
+// class HomePage extends ConsumerStatefulWidget {
+//   const HomePage({super.key});
+//
+//   @override
+//   ConsumerState<HomePage> createState() => _HomePageState();
+// }
+
+// class _HomePageState extends ConsumerState<HomePage> {
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     // final name = ref.watch(nameProvider);
+//     // final age = ref.watch(ageProvider);
+//     final counter = ref.watch(counterProvider);
+//     return Scaffold(
+//       appBar: AppBar(title: const Text("my provider app")),
+//       body: Center(
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           children: [
+//             Consumer(
+//                 builder: (context , ref, child){
+//                   return Text(counter.toString(), style: CustomTextStyle());
+//                 },
+//                 child: Text(counter.toString(), style: CustomTextStyle())
+//             ),
+//             Row(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 ElevatedButton(onPressed: (){
+//
+//                 }, child: Text("+", style:CustomTextStyle() )),
+//                 ElevatedButton(onPressed: (){
+//
+//                 }, child: Text("-", style:CustomTextStyle() ))
+//               ],
+//             )
+//             // Text(name, style: CustomTextStyle()),
+//             // Text(age.toString(), style: CustomTextStyle()),
+//
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 
 // class HomePage extends ConsumerWidget {
