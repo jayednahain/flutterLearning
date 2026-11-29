@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_learning/providers/counter_provider.dart';
+import 'package:flutter_learning/providers/custom_provider.dart';
 import 'package:flutter_learning/providers/switch_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -9,19 +10,44 @@ TextStyle CustomTextStyle (){
   return TextStyle(fontSize: 60);
 }
 
+final counter = MyStateProvider<int>(() => 0);
 
-
-class TestProvider extends StatefulWidget {
+class TestProvider extends ConsumerStatefulWidget {
   const TestProvider({super.key});
 
   @override
-  State<TestProvider> createState() => _TestProviderState();
+  ConsumerState<TestProvider> createState() => _TestProviderState();
 }
 
-class _TestProviderState extends State<TestProvider> {
+class _TestProviderState extends ConsumerState<TestProvider> {
+  // callback টা field-এ রাখো, যাতে পরে remove করা যায়
+  late final OnUpdate<int> _onUpdate = (_) {
+    if (mounted) setState(() {});
+  };
+
+  @override
+  void initState() {
+    super.initState();
+    counter.watch(_onUpdate);
+  }
+
+  @override
+  void dispose() {
+    counter.unwatch(_onUpdate);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Column(
+      children: [
+        Text('Count: ${counter.state}'),
+        ElevatedButton(
+          onPressed: () => counter.state++,
+          child: const Text('+'),
+        ),
+      ],
+    );
   }
 }
 
@@ -68,7 +94,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               return Switch(value: currentStatus, onChanged: (value){
                 ref.read(switchProvider.notifier).state= value;
               });
-            })
+            }),
+
+            TestProvider()
 
 
           ],
