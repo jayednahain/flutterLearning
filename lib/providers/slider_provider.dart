@@ -1,9 +1,14 @@
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+
+bool showPasswordSelector(AppState state) => state.showPassword;
+double sliderPointSelector(AppState state) => state.slider;
+
 final sliderProvider = StateProvider<AppState>((ref){
-  return AppState(slider: .5, showPassword: false);
+  return AppState(slider: .5, showPassword: true);
 });
+
 
 class AppState {
   final double slider;

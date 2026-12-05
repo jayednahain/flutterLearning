@@ -15,26 +15,47 @@ class HomeScreen extends ConsumerWidget {
   HomeScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    print("FFFFFF----1\n");
     return Scaffold(
       appBar: AppBar(title: Text("Multiprovider")),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+
           Consumer(builder: (context, ref, child){
-            print("FF------3333");
-            final sliderValue = ref.watch(sliderProvider);
+            print("icon : re-build run ---");   // ← here, top of builder
+            // final isShowPassword = ref.watch(sliderProvider.notifier).state.showPassword;
+            // final isShowPassword = ref.watch(sliderProvider).showPassword
+            final isShowPassword = ref.watch(sliderProvider.select(showPasswordSelector));
+
+            return InkWell(
+              onTap: (){
+                final stateProvider = ref.read(sliderProvider.notifier);
+                stateProvider.state = stateProvider.state.copyWith(showPassword: !isShowPassword);
+              },
+              child: Container(
+                height: 150,
+                width: 150,
+                child: isShowPassword ? Icon(Icons.play_arrow, size: 100,) : Icon(Icons.pause_circle, size: 100,),
+              ),
+            );
+          }),
+
+          Consumer(builder: (context, ref, child){
+            // final sliderValue = ref.watch(sliderProvider);
+            final slider = ref.watch(sliderProvider.select(sliderPointSelector));
+
             return Container(
               width: 200,
               height: 200,
-              color: Colors.red.withValues(alpha: sliderValue.slider),
+              color: Colors.red.withValues(alpha: slider),
             );
           }),
           Consumer(builder: (context, ref, child){
-            final sliderValue = ref.watch(sliderProvider);
-            print("FF+++");
-            return Slider( value: sliderValue.slider, onChanged: (value){
-              /*ref.watch(sliderProvider.notifier).state = value;*/
+            print("slider : re-build run ---");
+            final sliderValue = ref.watch(sliderProvider.select(sliderPointSelector));
+            return Slider( value: sliderValue, onChanged: (value){
+              final stateProvider = ref.read(sliderProvider.notifier);
+              stateProvider.state = stateProvider.state.copyWith(slider: value);
             });
           })
         ],
