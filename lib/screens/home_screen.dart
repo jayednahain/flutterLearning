@@ -22,15 +22,21 @@ class HomeScreen extends ConsumerWidget {
         children: [
 
           Consumer(builder: (context, ref, child){
-            print("icon : re-build run ---");   // ← here, top of builder
+            print("icon : re-build run ---"); // ← here, top of builder
             // final isShowPassword = ref.watch(sliderProvider.notifier).state.showPassword;
             // final isShowPassword = ref.watch(sliderProvider).showPassword
             final isShowPassword = ref.watch(sliderProvider.select(showPasswordSelector));
 
             return InkWell(
               onTap: (){
-                final stateProvider = ref.read(sliderProvider.notifier);
-                stateProvider.state = stateProvider.state.copyWith(showPassword: !isShowPassword);
+                // final stateProvider = ref.read(sliderProvider.notifier);
+                // stateProvider.state = stateProvider.state.copyWith(showPassword: !isShowPassword);
+
+                //use with the common function
+                // ref.read(sliderProvider.notifier).updateState(showPassword: !isShowPassword);
+
+                // use with the separate function
+                ref.read(sliderProvider.notifier).toggleShowPassword();
               },
               child: Container(
                 height: 150,
@@ -54,8 +60,14 @@ class HomeScreen extends ConsumerWidget {
             print("slider : re-build run ---");
             final sliderValue = ref.watch(sliderProvider.select(sliderPointSelector));
             return Slider( value: sliderValue, onChanged: (value){
-              final stateProvider = ref.read(sliderProvider.notifier);
-              stateProvider.state = stateProvider.state.copyWith(slider: value);
+              // final stateProvider = ref.read(sliderProvider.notifier);
+              // stateProvider.state = stateProvider.state.copyWith(slider: value);
+
+              //use with the common function
+              // ref.read(sliderProvider.notifier).updateState(slider: value);
+
+              // use with the separate function
+              ref.read(sliderProvider.notifier).setSlider(value);
             });
           })
         ],

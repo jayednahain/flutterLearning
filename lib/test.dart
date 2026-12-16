@@ -1,84 +1,35 @@
+// typedef VideoObserver = void Function(String video);
 //
+// class YouTubeChannel{
+//   // store the function
+//   final List<VideoObserver> _observers = [];
 //
-// class SimCard {
-//   final String operatorName;
-//   SimCard(this.operatorName);
+//   void subscribe(VideoObserver observer){
+//     _observers.add(observer);
+//   }
 //
-//   void connect(){
-//     print('${operatorName} HAS connected');
+//   void unSubscribe(VideoObserver observer){
+//     _observers.remove(observer);
+//   }
+//
+//   void uploadNewVideo(String title){
+//     for (var obServer in _observers){
+//       obServer(title);
+//     }
 //   }
 // }
 //
-// SimCard createSimCard(){
-//   return SimCard("");
-// }
+// void main(){
+//   final channel = YouTubeChannel();
+//   VideoObserver user1 = (video) => print('📱 User 1 নোটিফিকেশন পেল: $video');
+//   VideoObserver user2 = (video) => print('💻 User 2 নোটিফিকেশন পেল: $video');
 //
-// class Phone {
-//   final SimCard sim;
-//   Phone(this.sim);
-//
-//   void call(){
-//     print("phone calling");
-//     sim.connect();
-//   }
-//
-// }
-//
-//
-// void main() {
-//   final gpOperator = SimCard("GrameenPhone");
-//   final myPhone = Phone(gpOperator);
-//   myPhone.call();
+//   channel.subscribe(user1);
+//   channel.subscribe(user2);
+//   channel.uploadNewVideo('Flutter Observer Pattern with Typedef');
 // }
 
-// class SimCard {
-//   final String operatorName;
-//   SimCard(this.operatorName);
-// }
-
-void main(){
-  String busService() {
-    return 'Bus ঢাকা থেকে চট্টগ্রাম যাচ্ছে';
-  }
-
-  final busTrip = Transport(busService, "BUS");
-  busTrip.startJourney();
-
-  String getBusSpeed(){
-    return "current speed 1000km";
-  }
-  final busSpeed = Transport(getBusSpeed, "BUS");
-  busSpeed.currentSpeed();
-
-  String truckService(){
-    return "Truck jounery";
-  }
-
-  final truckTrip = Transport(truckService, "Truck");
-  truckTrip.startJourney();
-
-
-  final truckSpeed = Transport((){
-    return "current speed 1000km";
-  }, "Truck");
-  truckSpeed.currentSpeed();
-
-}
-
-class Transport<T>{
-  final T Function() driverWork;
-  final String currentTransportName;
-  Transport(this.driverWork, this.currentTransportName);
-
-  void startJourney(){
-    T result = driverWork();
-    print('${currentTransportName} -- > যাত্রা শুরু: $result');
-  }
-
-  void currentSpeed(){
-    T result = driverWork();
-    print('${currentTransportName} current spped ${result}');
-
-  }
-
-}
+// final names = ["Jayed", "Rahim", "Karim"];
+// final people = names.map((name) {
+//   return Person(name);
+// }).toList();
